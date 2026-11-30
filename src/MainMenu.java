@@ -1,12 +1,123 @@
+import java.util.Date;
+import java.util.Scanner;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 
 public class MainMenu {
     public static void main(String[] args) {
-        /*
-         1. Find and reserve a room
-         2. See my reservations
-         3. Create an account
-         4. Admin (open the admin menu described below)
-         5. Exit (exit the application)
-        */
+        start();
+    }
+    public final static void start() {
+        boolean keepRunning = true;
+        while (keepRunning) {
+            Scanner scanner = new Scanner(System.in);
+            try {
+                System.out.println("Welcome to the Hotel Reservation Application");
+                System.out.println();
+                System.out.println("------------------------------------------------------");
+                System.out.println("1. Find and reserve a room");
+                System.out.println("2. See my reservations");
+                System.out.println("3. Create an account");
+                System.out.println("4. Admin");
+                System.out.println("5. Exit");
+                System.out.println("------------------------------------------------------");
+                System.out.println("Please select a number for the menu option");
+                int selection = Integer.parseInt(scanner.nextLine());
+                if (selection == 1) {
+                    findAndReserveARoom();
+                } else if (selection == 2) {
+                    // TODO CALL METHOD TO SHOW MY RESERVATIONS
+                } else if (selection == 3) {
+                    createAccountInput();
+                } else if (selection == 4) {
+                    AdminMenu.start();
+                } else if (selection == 5) {
+                    scanner.close();
+                    keepRunning = false;
+                } else {
+                    System.out.println("Please enter a number between 1 and 5");
+                }
+            } catch (Exception ex) {
+                System.out.println("\n Error - Invalid Input\n");
+            }
+        }
+    }
+    public final static void findAndReserveARoom() {
+        Scanner scanner = new Scanner(System.in);
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("MM/dd/yyyy");
+        boolean keepRunning = true;
+        while (keepRunning) {
+            try {
+                System.out.println("Enter CheckIn Date mm/dd/yyyy example 01/01/2020");
+                String checkInDateString = scanner.nextLine();
+                LocalDate checkInDate = LocalDate.parse(checkInDateString, formatter);
+                if (checkInDate.isBefore(LocalDate.now())) {
+                    System.out.println("Please insert a date from today");
+                    throw new IllegalArgumentException("Date cannot be in the past");
+                }
+                System.out.println("Enter CheckOut Date mm/dd/yyyy example 01/01/2020");
+                String checkOutDateString = scanner.nextLine();
+                LocalDate checkOutDate = LocalDate.parse(checkOutDateString, formatter);
+                if (!checkOutDate.isAfter(checkInDate)) {
+                    System.out.println("Please insert a date after the check in date");
+                    throw new IllegalArgumentException("Date cannot be the same as check in date or before");
+                }
+                // TODO CALL METHOD TO SHOW ROOMS AVAILABLE
+                // Room Number: 100 Single Room Price: $135.0
+                System.out.println("Would you like to book a room? y/n");
+                String bookYN = scanner.nextLine();
+                if (bookYN.equalsIgnoreCase("y")) {
+                    System.out.println("Do you have an account with us? y/n");
+                    String accountYN = scanner.nextLine();
+                    if (accountYN.equalsIgnoreCase("y")) {
+                        System.out.println("Enter Email format: name@domain.com");
+                        String email = scanner.nextLine();
+                        System.out.println("What room number would you like to reserve?");
+                        int roomNumber = Integer.parseInt(scanner.nextLine());
+                        //TODO CALL METHOD TO FIND AND RESERVE A ROOM
+                        // checkInDate, checkOutDate, email, roomNumber
+                        // Reservation
+                        //Jeff Phillips
+                        //Room: 100 - Single bed
+                        //Price: $135.0 price per night
+                        //Checkin Date: Sun Jan 10 2021
+                        //Checkout Date: Wed Jan 20 2021
+                    } else if (accountYN.equalsIgnoreCase("n")) {
+                        System.out.println("Please create an account with us before reserving a room");
+                        start();
+                    } else {
+                        System.out.println("Please insert Y or N");
+                        throw new IllegalArgumentException();
+                    }
+                } else if (bookYN.equalsIgnoreCase("n")) {
+                    start();
+                } else {
+                    System.out.println("Please insert Y or N");
+                    throw new IllegalArgumentException();
+                }
+                keepRunning = false;
+            } catch (Exception ex) {
+                System.out.println("\n Error - Invalid Input, Please start again\n");
+            }
+        }
+    }
+
+    public final static void createAccountInput() {
+        Scanner scanner = new Scanner(System.in);
+        boolean keepRunning = true;
+        while (keepRunning) {
+            try {
+                System.out.println("Enter Email format: name@domain.com");
+                String email = scanner.nextLine();
+                System.out.println("First Name");
+                String firstName = scanner.nextLine();
+                System.out.println("Last Name");
+                String lastName = scanner.nextLine();
+                //TODO CALL METHOD TO CREATE ACCOUNT
+                keepRunning = false;
+            } catch (Exception ex) {
+                System.out.println("\n Error - Invalid Input, Please start again\n");
+            }
+        }
     }
 }
