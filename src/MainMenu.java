@@ -60,9 +60,14 @@ public class MainMenu {
         Scanner scanner = new Scanner(System.in);
         System.out.println("Enter your email address");
         String email_address = scanner.nextLine();
-        Collection<Reservation> reservations = HotelResource.getCustomerReservations(email_address);
-        for (Reservation reservation : reservations) {
-            System.out.println(reservation);
+        Customer customer = HotelResource.getCustomer(email_address);
+        if (customer == null) {
+            System.out.println("That email is not in the system.");
+        } else {
+            Collection<Reservation> reservations = HotelResource.getCustomerReservations(email_address);
+            for (Reservation reservation : reservations) {
+                System.out.println(reservation);
+            }
         }
     }
     public final static void findAndReserveARoom() {
