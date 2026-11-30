@@ -52,7 +52,7 @@ public class MainMenu {
                         System.out.println("Please enter a number between 1 and 5");
                 }
             } catch (Exception ex) {
-                System.out.println("\n Error - Invalid Input\n");
+                System.out.println("Error - Invalid Input\n");
             }
         }
     }
@@ -131,7 +131,7 @@ public class MainMenu {
                 }
                 keepRunning = false;
             } catch (Exception ex) {
-                System.out.println("\n Error - Invalid Input, Please start again\n");
+                System.out.println("Error - Invalid Input, Please start again\n");
             }
         }
     }
@@ -152,7 +152,7 @@ public class MainMenu {
                 System.out.println(CustomerInfo);
                 keepRunning = false;
             } catch (Exception ex) {
-                System.out.println("\n Error - Invalid Input, Please start again\n");
+                System.out.println("Error - Invalid Input, Please start again\n");
             }
         }
     }

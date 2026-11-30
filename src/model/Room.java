@@ -37,6 +37,6 @@ public class Room implements IRoom {
     }
     @Override
     public String toString() {
-        return "Room Number: " + this.roomNumber + ", " + this.enumeration.toString() + " room , Price: " + this.price ;
+        return "Room Number: " + this.roomNumber + ", " + this.enumeration.toString() + " bed, Room Price: $" + this.price ;
     }
 }

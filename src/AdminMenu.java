@@ -47,7 +47,7 @@ public class AdminMenu {
                         System.out.println("Please enter a number between 1 and 5");
                 }
             } catch (Exception ex) {
-                System.out.println("\n Error - Invalid Input\n");
+                System.out.println("Error - Invalid Input\n");
             }
         }
     }
@@ -78,9 +78,9 @@ public class AdminMenu {
                 }
                 rooms.add(new Room(Integer.toString(roomNumber), pricePerNight, rType));
                 keepRunningAddAnother = true;
+                System.out.println("Would you like to add another room y/n?");
                 while (keepRunningAddAnother) {
                     try {
-                        System.out.println("Would you like to add another room y/n?");
                         String answer = scanner.nextLine();
                         if (answer.equalsIgnoreCase("y")) {
                             keepRunningAddAnother=false;
@@ -88,16 +88,16 @@ public class AdminMenu {
                             keepRunning=false;
                             keepRunningAddAnother=false;
                         } else {
-                            System.out.println("\n Error - Please enter Y (Yes) or N (No) \n");
+                            System.out.println("Please enter Y (Yes) or N (No)");
                         }
                     } catch (Exception ex) {
-                        System.out.println("\n Error - Invalid Input\n");
-                        System.out.println("\n Try Again\n");
+                        System.out.println("Error - Invalid Input\n");
+                        System.out.println("Try Again\n");
                     }
                 }
             } catch (Exception ex) {
-                System.out.println("\n Error - Invalid Input\n");
-                System.out.println("\n Try Again\n");
+                System.out.println("Error - Invalid Input\n");
+                System.out.println("Try Again\n");
             }
         }
         AdminResource.addRoom(rooms);
@@ -117,7 +117,7 @@ public class AdminMenu {
                 }
                 keepRunning = false;
             } catch (Exception ex) {
-                System.out.println("\n Error - Invalid Input\n");
+                System.out.println("Error - Invalid Input\n");
             }
         }
         return roomType;
