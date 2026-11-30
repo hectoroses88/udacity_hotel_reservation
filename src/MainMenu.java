@@ -1,7 +1,16 @@
+import api.HotelResource;
+import model.Customer;
+import model.IRoom;
+import model.Reservation;
+
+import java.text.SimpleDateFormat;
+import java.util.Collection;
 import java.util.Date;
 import java.util.Scanner;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+
+import static api.HotelResource.*;
 
 public class MainMenu {
     public static void main(String[] args) {
@@ -26,7 +35,7 @@ public class MainMenu {
                 if (selection == 1) {
                     findAndReserveARoom();
                 } else if (selection == 2) {
-                    // TODO CALL METHOD TO SHOW MY RESERVATIONS
+                    showReservations();
                 } else if (selection == 3) {
                     createAccountInput();
                 } else if (selection == 4) {
@@ -34,6 +43,7 @@ public class MainMenu {
                 } else if (selection == 5) {
                     scanner.close();
                     keepRunning = false;
+                    System.exit(0);
                 } else {
                     System.out.println("Please enter a number between 1 and 5");
                 }
@@ -42,27 +52,40 @@ public class MainMenu {
             }
         }
     }
+    public final static void showReservations() {
+        Scanner scanner = new Scanner(System.in);
+        System.out.println("Enter your email address");
+        String email_address = scanner.nextLine();
+        Collection<Reservation> reservations = HotelResource.getCustomerReservations(email_address);
+        for (Reservation reservation : reservations) {
+            System.out.println(reservation);
+        }
+    }
     public final static void findAndReserveARoom() {
         Scanner scanner = new Scanner(System.in);
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("MM/dd/yyyy");
+        SimpleDateFormat formatter = new SimpleDateFormat("MM/dd/yyyy");
         boolean keepRunning = true;
         while (keepRunning) {
             try {
                 System.out.println("Enter CheckIn Date mm/dd/yyyy example 01/01/2020");
                 String checkInDateString = scanner.nextLine();
-                LocalDate checkInDate = LocalDate.parse(checkInDateString, formatter);
-                if (checkInDate.isBefore(LocalDate.now())) {
+                Date checkInDate = formatter.parse(checkInDateString);
+                if (checkInDate.before(new Date())) {
                     System.out.println("Please insert a date from today");
                     throw new IllegalArgumentException("Date cannot be in the past");
                 }
                 System.out.println("Enter CheckOut Date mm/dd/yyyy example 01/01/2020");
                 String checkOutDateString = scanner.nextLine();
-                LocalDate checkOutDate = LocalDate.parse(checkOutDateString, formatter);
-                if (!checkOutDate.isAfter(checkInDate)) {
-                    System.out.println("Please insert a date after the check in date");
+                Date checkOutDate = formatter.parse(checkOutDateString);
+                if (!checkOutDate.after(checkInDate)) {
+                    System.out.println("Please insert a valid date range.");
                     throw new IllegalArgumentException("Date cannot be the same as check in date or before");
                 }
-                // TODO CALL METHOD TO SHOW ROOMS AVAILABLE
+                // CALL METHOD TO SHOW ROOMS AVAILABLE
+                Collection<IRoom> rooms = HotelResource.findARoom(checkInDate, checkOutDate);
+                for (IRoom room : rooms) {
+                    System.out.println(room);
+                }
                 // Room Number: 100 Single Room Price: $135.0
                 System.out.println("Would you like to book a room? y/n");
                 String bookYN = scanner.nextLine();
@@ -74,9 +97,10 @@ public class MainMenu {
                         String email = scanner.nextLine();
                         System.out.println("What room number would you like to reserve?");
                         int roomNumber = Integer.parseInt(scanner.nextLine());
-                        //TODO CALL METHOD TO FIND AND RESERVE A ROOM
-                        // checkInDate, checkOutDate, email, roomNumber
-                        // Reservation
+                        //CALL METHOD TO FIND AND RESERVE A ROOM
+                        IRoom room = HotelResource.getRoom(String.valueOf(roomNumber));
+                        Reservation reservation = bookARoom(email, room, checkInDate, checkOutDate);
+                        System.out.println(reservation);
                         //Jeff Phillips
                         //Room: 100 - Single bed
                         //Price: $135.0 price per night
@@ -113,7 +137,9 @@ public class MainMenu {
                 String firstName = scanner.nextLine();
                 System.out.println("Last Name");
                 String lastName = scanner.nextLine();
-                //TODO CALL METHOD TO CREATE ACCOUNT
+                createACustomer(email, firstName, lastName);
+                Customer CustomerInfo = getCustomer(email);
+                System.out.println(CustomerInfo);
                 keepRunning = false;
             } catch (Exception ex) {
                 System.out.println("\n Error - Invalid Input, Please start again\n");

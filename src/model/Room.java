@@ -37,10 +37,10 @@ public class Room implements IRoom {
     }
     @Override
     public String toString() {
-        return "Customer: {" +
+        return "Room: {" +
                 "roomNumber='" + this.roomNumber + '\'' +
                 ", price='" + this.price + '\'' +
-                ", enumeration='" + this.enumeration.toString() + '\'' +
+                ", roomType='" + this.enumeration.toString() + '\'' +
                 '}';
     }
 }

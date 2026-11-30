@@ -1,3 +1,9 @@
+import api.AdminResource;
+import model.*;
+
+import java.util.ArrayList;
+import java.util.Collection;
+import java.util.List;
 import java.util.Scanner;
 
 public class AdminMenu {
@@ -17,19 +23,21 @@ public class AdminMenu {
                 System.out.println("Please select a number for the menu option");
                 int selection = Integer.parseInt(scanner.nextLine());
                 if (selection == 1) {
-                    System.out.println("TODO Add see all customers method");
+                    Collection<Customer> allCustomers = AdminResource.getAllCustomers();
+                    for (Customer customerInfo : allCustomers) {
+                        System.out.println(customerInfo);
+                    }
                     //First Name: Jeff Last Name: Phillips Email: j@gmail.com
-                    keepRunning = false;
                 } else if (selection == 2) {
-                    System.out.println("TODO Add see all rooms method");
+                    Collection<IRoom> allRooms = AdminResource.getAllRooms();
+                    for (IRoom roomInfo : allRooms) {
+                        System.out.println(roomInfo);
+                    }
                     //Room Number: 100 Single bed Room Price: $135.0
-                    keepRunning = false;
                 } else if (selection == 3) {
-                    keepRunning = false;
-                    System.out.println("TODO Add see all reservations method");
+                    AdminResource.displayAllReservations();
                 } else if (selection == 4) {
                     addRoomInput();
-                    keepRunning = false;
                 } else if (selection == 5) {
                     return;
                 } else {
@@ -43,41 +51,53 @@ public class AdminMenu {
     public final static void addRoomInput() {
         Scanner scanner = new Scanner(System.in);
         boolean keepRunning = true;
-        boolean keepRunning2 = true;
+        boolean keepRunningAddAnother;
+        int roomNumber;
+        double pricePerNight;
+        int roomTypeNumber;
+        RoomType rType = RoomType.SINGLE;
+        List<IRoom> rooms = new ArrayList<>();
         while (keepRunning) {
             try {
                 System.out.println("Enter room number");
-                int roomNumber = Integer.parseInt(scanner.nextLine());
+                roomNumber = Integer.parseInt(scanner.nextLine());
                 System.out.println("Enter price per night");
-                int pricePerNight = Integer.parseInt(scanner.nextLine());
-                int roomTypeNumber = roomTypeInput();
+                pricePerNight = Double.parseDouble(scanner.nextLine());
+                roomTypeNumber = roomTypeInput();
                 if (roomTypeNumber == 0) {
                     return;
-                } else {
-                    //TODO if 1 then roomType class specific variable
-                    System.out.println("TODO Add a Room method");
                 }
-                while (keepRunning2) {
+                else if (roomTypeNumber == 1) {
+                    rType= RoomType.SINGLE;
+                }
+                else if (roomTypeNumber == 2) {
+                    rType= RoomType.DOUBLE;
+                }
+                rooms.add(new Room(Integer.toString(roomNumber), pricePerNight, rType));
+                keepRunningAddAnother = true;
+                while (keepRunningAddAnother) {
                     try {
                         System.out.println("Would you like to add another room y/n?");
                         String answer = scanner.nextLine();
                         if (answer.equalsIgnoreCase("y")) {
-                            addRoomInput();
-                            keepRunning2=false;
+                            keepRunningAddAnother=false;
                         } else if (answer.equalsIgnoreCase("n")) {
-                            keepRunning2=false;
+                            keepRunning=false;
+                            keepRunningAddAnother=false;
                         } else {
                             System.out.println("\n Error - Please enter Y (Yes) or N (No) \n");
                         }
                     } catch (Exception ex) {
                         System.out.println("\n Error - Invalid Input\n");
+                        System.out.println("\n Try Again\n");
                     }
                 }
-                keepRunning = false;
             } catch (Exception ex) {
                 System.out.println("\n Error - Invalid Input\n");
+                System.out.println("\n Try Again\n");
             }
         }
+        AdminResource.addRoom(rooms);
     }
 
     public final static int roomTypeInput() {
@@ -86,7 +106,7 @@ public class AdminMenu {
         while (keepRunning) {
             try {
                 Scanner scannerRoomType = new Scanner(System.in);
-                System.out.println("Enter room type: 1 for single bed, 2 for double bed, 0 exit");
+                System.out.println("Enter room type: 1 for single bed, 2 for double bed, 0 exit without adding the rooms");
                 roomType = Integer.parseInt(scannerRoomType.nextLine());
                 if (roomType != 1 && roomType != 2 && roomType != 0) {
                     System.out.println("Room type invalid");

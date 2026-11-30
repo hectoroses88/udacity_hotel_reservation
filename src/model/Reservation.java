@@ -40,6 +40,15 @@ public class Reservation {
     }
     @Override
     public String toString() {
-        return super.toString();
+        return "Reservation: {" +
+                "roomNumber='" + this.room.getRoomNumber() + '\'' +
+                ", price='" + this.room.getRoomPrice() + '\'' +
+                ", checkInDate='" + this.checkInDate + '\'' +
+                ", checkOutDate='" + this.checkOutDate + '\'' +
+                ", roomType='" + this.room.getRoomType() + '\'' +
+                ", customerName='" + this.customer.getFirstName() + '\'' +
+                ", customerSurname='" + this.customer.getLastName() + '\'' +
+                ", email='" + this.customer.getEmail() + '\'' +
+                '}';
     }
 }
