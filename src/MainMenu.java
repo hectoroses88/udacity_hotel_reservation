@@ -7,8 +7,6 @@ import java.text.SimpleDateFormat;
 import java.util.Collection;
 import java.util.Date;
 import java.util.Scanner;
-import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
 
 import static api.HotelResource.*;
 
@@ -32,20 +30,26 @@ public class MainMenu {
                 System.out.println("------------------------------------------------------");
                 System.out.println("Please select a number for the menu option");
                 int selection = Integer.parseInt(scanner.nextLine());
-                if (selection == 1) {
-                    findAndReserveARoom();
-                } else if (selection == 2) {
-                    showReservations();
-                } else if (selection == 3) {
-                    createAccountInput();
-                } else if (selection == 4) {
-                    AdminMenu.start();
-                } else if (selection == 5) {
-                    scanner.close();
-                    keepRunning = false;
-                    System.exit(0);
-                } else {
-                    System.out.println("Please enter a number between 1 and 5");
+                switch (selection) {
+                    case 1:
+                        findAndReserveARoom();
+                        break;
+                    case 2:
+                        showReservations();
+                        break;
+                    case 3:
+                        createAccountInput();
+                        break;
+                    case 4:
+                        AdminMenu.start();
+                        break;
+                    case 5:
+                        scanner.close();
+                        keepRunning = false;
+                        System.exit(0);
+                        break;
+                    default:
+                        System.out.println("Please enter a number between 1 and 5");
                 }
             } catch (Exception ex) {
                 System.out.println("\n Error - Invalid Input\n");
@@ -64,7 +68,11 @@ public class MainMenu {
     public final static void findAndReserveARoom() {
         Scanner scanner = new Scanner(System.in);
         SimpleDateFormat formatter = new SimpleDateFormat("MM/dd/yyyy");
+        String email;
         boolean keepRunning = true;
+        boolean keepRunningBookAnother;
+        boolean keepRunningHaveAnAccount;
+        IRoom room;
         while (keepRunning) {
             try {
                 System.out.println("Enter CheckIn Date mm/dd/yyyy example 01/01/2020");
@@ -81,43 +89,40 @@ public class MainMenu {
                     System.out.println("Please insert a valid date range.");
                     throw new IllegalArgumentException("Date cannot be the same as check in date or before");
                 }
-                // CALL METHOD TO SHOW ROOMS AVAILABLE
                 Collection<IRoom> rooms = HotelResource.findARoom(checkInDate, checkOutDate);
-                for (IRoom room : rooms) {
-                    System.out.println(room);
+                for (IRoom roomItem : rooms) {
+                    System.out.println(roomItem);
                 }
-                // Room Number: 100 Single Room Price: $135.0
-                System.out.println("Would you like to book a room? y/n");
-                String bookYN = scanner.nextLine();
-                if (bookYN.equalsIgnoreCase("y")) {
-                    System.out.println("Do you have an account with us? y/n");
-                    String accountYN = scanner.nextLine();
-                    if (accountYN.equalsIgnoreCase("y")) {
-                        System.out.println("Enter Email format: name@domain.com");
-                        String email = scanner.nextLine();
-                        System.out.println("What room number would you like to reserve?");
-                        int roomNumber = Integer.parseInt(scanner.nextLine());
-                        //CALL METHOD TO FIND AND RESERVE A ROOM
-                        IRoom room = HotelResource.getRoom(String.valueOf(roomNumber));
-                        Reservation reservation = bookARoom(email, room, checkInDate, checkOutDate);
-                        System.out.println(reservation);
-                        //Jeff Phillips
-                        //Room: 100 - Single bed
-                        //Price: $135.0 price per night
-                        //Checkin Date: Sun Jan 10 2021
-                        //Checkout Date: Wed Jan 20 2021
-                    } else if (accountYN.equalsIgnoreCase("n")) {
-                        System.out.println("Please create an account with us before reserving a room");
+                keepRunningBookAnother = true;
+                while (keepRunningBookAnother) {
+                    System.out.println("Would you like to book a room? y/n");
+                    String bookYN = scanner.nextLine();
+                    if (bookYN.equalsIgnoreCase("y")) {
+                        keepRunningBookAnother = false;
+                        keepRunningHaveAnAccount = true;
+                        while (keepRunningHaveAnAccount) {
+                            System.out.println("Do you have an account with us? y/n");
+                            String accountYN = scanner.nextLine();
+                            if (accountYN.equalsIgnoreCase("y")) {
+                                keepRunningHaveAnAccount = false;
+                                email = getEmailInput();
+                                room = getRoomInput(rooms);
+                                Reservation reservation = bookARoom(email, room, checkInDate, checkOutDate);
+                                System.out.println(reservation);
+                            } else if (accountYN.equalsIgnoreCase("n")) {
+                                keepRunningHaveAnAccount = false;
+                                System.out.println("Please create an account with us before reserving a room");
+                                start();
+                            } else {
+                                System.out.println("Please insert Y or N");
+                            }
+                        }
+                    } else if (bookYN.equalsIgnoreCase("n")) {
+                        keepRunningBookAnother = false;
                         start();
                     } else {
                         System.out.println("Please insert Y or N");
-                        throw new IllegalArgumentException();
                     }
-                } else if (bookYN.equalsIgnoreCase("n")) {
-                    start();
-                } else {
-                    System.out.println("Please insert Y or N");
-                    throw new IllegalArgumentException();
                 }
                 keepRunning = false;
             } catch (Exception ex) {
@@ -145,5 +150,30 @@ public class MainMenu {
                 System.out.println("\n Error - Invalid Input, Please start again\n");
             }
         }
+    }
+    public final static String getEmailInput() {
+        Scanner scanner = new Scanner(System.in);
+        System.out.println("Enter Email format: name@domain.com");
+        String email = scanner.nextLine();
+        Customer customer = HotelResource.getCustomer(email);
+        if (customer == null) {
+            System.out.println("Invalid email, the user is not in the system.");
+            email = getEmailInput();
+        }
+        return email;
+    }
+    public final static IRoom getRoomInput(Collection<IRoom> rooms) {
+        Scanner scanner = new Scanner(System.in);
+        System.out.println("What room number would you like to reserve?");
+        int roomNumber = Integer.parseInt(scanner.nextLine());
+        IRoom room = HotelResource.getRoom(String.valueOf(roomNumber));
+        if (room == null) {
+            System.out.println("Invalid room number. The room number is not in the system.");
+            room = getRoomInput(rooms);
+        } else if (!rooms.contains(room)){
+            System.out.println("That room is not available. Please select an available room.");
+            room = getRoomInput(rooms);
+        }
+        return room;
     }
 }

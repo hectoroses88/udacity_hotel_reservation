@@ -1,12 +1,15 @@
 package model;
 
+import java.text.SimpleDateFormat;
 import java.util.Date;
+import java.util.Locale;
 
 public class Reservation {
     private Customer customer;
     private IRoom room;
     private Date checkInDate;
     private Date checkOutDate;
+    SimpleDateFormat sdf = new SimpleDateFormat("E MMM dd yyyy", Locale.ENGLISH);
 
     public Reservation(Customer customer, IRoom room, Date checkInDate, Date checkOutDate) {
         this.customer = customer;
@@ -40,15 +43,10 @@ public class Reservation {
     }
     @Override
     public String toString() {
-        return "Reservation: {" +
-                "roomNumber='" + this.room.getRoomNumber() + '\'' +
-                ", price='" + this.room.getRoomPrice() + '\'' +
-                ", checkInDate='" + this.checkInDate + '\'' +
-                ", checkOutDate='" + this.checkOutDate + '\'' +
-                ", roomType='" + this.room.getRoomType() + '\'' +
-                ", customerName='" + this.customer.getFirstName() + '\'' +
-                ", customerSurname='" + this.customer.getLastName() + '\'' +
-                ", email='" + this.customer.getEmail() + '\'' +
-                '}';
+        return this.customer.getFirstName() + " " + this.customer.getLastName() + "\n" +
+                "Room: " + this.room.getRoomNumber() + " - " + this.room.getRoomType() + " bed \n" +
+                "Price: $" + this.room.getRoomPrice() + " price per night \n" +
+                "Checkin Date: " + sdf.format(this.checkInDate) + "\n" +
+                "Checkout Date: " + sdf.format(this.checkOutDate) + "\n";
     }
 }

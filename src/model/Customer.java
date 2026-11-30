@@ -36,10 +36,6 @@ public class Customer {
     }
     @Override
     public String toString() {
-        return "Customer: {" +
-                "firstName='" + this.firstName + '\'' +
-                ", lastName='" + this.lastName + '\'' +
-                ", email='" + this.email + '\'' +
-                '}';
+        return "First Name: " + this.firstName + ", Last Name: " + this.lastName + ", Email: " + this.email;
     }
 }

@@ -22,26 +22,29 @@ public class AdminMenu {
                 System.out.println("------------------------------------------------------");
                 System.out.println("Please select a number for the menu option");
                 int selection = Integer.parseInt(scanner.nextLine());
-                if (selection == 1) {
-                    Collection<Customer> allCustomers = AdminResource.getAllCustomers();
-                    for (Customer customerInfo : allCustomers) {
-                        System.out.println(customerInfo);
-                    }
-                    //First Name: Jeff Last Name: Phillips Email: j@gmail.com
-                } else if (selection == 2) {
-                    Collection<IRoom> allRooms = AdminResource.getAllRooms();
-                    for (IRoom roomInfo : allRooms) {
-                        System.out.println(roomInfo);
-                    }
-                    //Room Number: 100 Single bed Room Price: $135.0
-                } else if (selection == 3) {
-                    AdminResource.displayAllReservations();
-                } else if (selection == 4) {
-                    addRoomInput();
-                } else if (selection == 5) {
-                    return;
-                } else {
-                    System.out.println("Please enter a number between 1 and 5");
+                switch (selection) {
+                    case 1:
+                        Collection<Customer> allCustomers = AdminResource.getAllCustomers();
+                        for (Customer customerInfo : allCustomers) {
+                            System.out.println(customerInfo);
+                        }
+                        break;
+                    case 2:
+                        Collection<IRoom> allRooms = AdminResource.getAllRooms();
+                        for (IRoom roomInfo : allRooms) {
+                            System.out.println(roomInfo);
+                        }
+                        break;
+                    case 3:
+                        AdminResource.displayAllReservations();
+                        break;
+                    case 4:
+                        addRoomInput();
+                        break;
+                    case 5:
+                        return;
+                    default:
+                        System.out.println("Please enter a number between 1 and 5");
                 }
             } catch (Exception ex) {
                 System.out.println("\n Error - Invalid Input\n");

@@ -9,7 +9,10 @@ import java.util.Collection;
 
 public class CustomerService {
     private static CustomerService instance = null;
-    static Collection<Customer> customers = new ArrayList<>();;
+    private static Collection<Customer> customers = new ArrayList<>();;
+    public static CustomerService getInstance() {
+        return instance;
+    }
     public final static void addCustomer(String email, String firstName, String lastName) {
         customers.add(new Customer(firstName, lastName, email));
     }

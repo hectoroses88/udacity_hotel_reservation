@@ -2,7 +2,7 @@ package model;
 
 public class Room implements IRoom {
     private String roomNumber;
-    protected Double price;
+    private Double price;
     private RoomType enumeration;
 
     public Room(String roomNumber, Double price, RoomType enumeration) {
@@ -37,10 +37,6 @@ public class Room implements IRoom {
     }
     @Override
     public String toString() {
-        return "Room: {" +
-                "roomNumber='" + this.roomNumber + '\'' +
-                ", price='" + this.price + '\'' +
-                ", roomType='" + this.enumeration.toString() + '\'' +
-                '}';
+        return "Room Number: " + this.roomNumber + ", " + this.enumeration.toString() + " room , Price: " + this.price ;
     }
 }

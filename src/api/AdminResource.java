@@ -8,22 +8,23 @@ import java.util.Collection;
 import java.util.List;
 
 public class AdminResource {
-    private static AdminResource instance = null;
+    static CustomerService customerServiceInstance = CustomerService.getInstance();
+    static ReservationService reservationServiceInstance = ReservationService.getInstance();
     public final static Customer getCustomer(String email) {
-        return CustomerService.getCustomer(email);
+        return customerServiceInstance.getCustomer(email);
     }
     public final static void addRoom(List<IRoom> rooms){
         for (IRoom room : rooms) {
-            ReservationService.addRoom(room);
+            reservationServiceInstance.addRoom(room);
         }
     }
     public final static Collection<IRoom> getAllRooms(){
-        return ReservationService.getRooms();
+        return reservationServiceInstance.getRooms();
     }
     public final static Collection<Customer> getAllCustomers(){
-        return CustomerService.getAllCustomers();
+        return customerServiceInstance.getAllCustomers();
     }
     public final static void displayAllReservations(){
-        ReservationService.printAllReservation();
+        reservationServiceInstance.printAllReservation();
     }
 }

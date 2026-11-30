@@ -6,15 +6,15 @@ import model.Reservation;
 import model.Room;
 
 import java.text.SimpleDateFormat;
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.Date;
-import java.util.List;
+import java.util.*;
 
 public class ReservationService {
     private static ReservationService instance = null;
-    static Collection<IRoom> rooms = new ArrayList<>();;
-    static Collection<Reservation> reservations = new ArrayList<>();
+    static Set<IRoom> rooms = new HashSet<>();
+    static Set<Reservation> reservations = new HashSet<>();
+    public static ReservationService getInstance() {
+        return instance;
+    }
     public final static void addRoom(IRoom room) {
         rooms.add(room);
     }
@@ -27,22 +27,13 @@ public class ReservationService {
         return null;
     }
     public final static Reservation reserveARoom(Customer customer, IRoom room, Date checkInDate, Date checkOutDate) {
-        Collection<IRoom> roomsAvailable = new ArrayList<>();
-        roomsAvailable = findRooms(checkInDate, checkOutDate);
-        SimpleDateFormat formatter = new SimpleDateFormat("MM/dd/yyyy");
-        if (roomsAvailable.contains(room)) {
             Reservation reservation = new Reservation(customer, room, checkInDate, checkOutDate);
             reservations.add(reservation);
             return reservation;
-        }
-        else {
-            System.out.println("The room "+ room.getRoomNumber() +" is not available from " + formatter.format(checkInDate) + " to " + formatter.format(checkOutDate));
-            return null;
-        }
     }
     public final static Collection<IRoom> findRooms(Date checkInDate, Date checkOutDate) {
         List<String> roomsNumberNotAvailable = new ArrayList<>();
-        Collection<IRoom> roomsAvailable = new ArrayList<>();
+        Set<IRoom> roomsAvailable = new HashSet<>();
         for (Reservation reservation : reservations) {
             if (
                     (reservation.getCheckInDate().equals(checkInDate) || reservation.getCheckInDate().after(checkInDate)) && (reservation.getCheckInDate().before(checkOutDate)) ||
