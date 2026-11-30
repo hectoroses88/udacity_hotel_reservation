@@ -4,8 +4,10 @@ import model.IRoom;
 import model.Reservation;
 
 import java.text.SimpleDateFormat;
+import java.time.format.DateTimeFormatter;
 import java.util.Collection;
 import java.util.Date;
+import java.util.Calendar;
 import java.util.Scanner;
 
 import static api.HotelResource.*;
@@ -77,7 +79,10 @@ public class MainMenu {
         boolean keepRunning = true;
         boolean keepRunningBookAnother;
         boolean keepRunningHaveAnAccount;
+        Calendar calendar = Calendar.getInstance();
         IRoom room;
+        Collection<IRoom> rooms;
+        SimpleDateFormat dateFormatter = new SimpleDateFormat("MM/dd/yyyy");
         while (keepRunning) {
             try {
                 System.out.println("Enter CheckIn Date mm/dd/yyyy example 01/01/2020");
@@ -94,7 +99,23 @@ public class MainMenu {
                     System.out.println("Please insert a valid date range.");
                     throw new IllegalArgumentException("Date cannot be the same as check in date or before");
                 }
-                Collection<IRoom> rooms = HotelResource.findARoom(checkInDate, checkOutDate);
+                rooms = HotelResource.findARoom(checkInDate, checkOutDate);
+                if (rooms.isEmpty()) {
+                    System.out.println("There are no rooms available for checkin date "+dateFormatter.format(checkInDate)+" and checkout date "+dateFormatter.format(checkOutDate));
+                    calendar.setTime(checkInDate);
+                    calendar.add(Calendar.DATE, 7);
+                    checkInDate = calendar.getTime();
+                    calendar.setTime(checkOutDate);
+                    calendar.add(Calendar.DATE, 7);
+                    checkOutDate = calendar.getTime();
+                    rooms = HotelResource.findARoom(checkInDate, checkOutDate);
+                    if (rooms.isEmpty()) {
+                        System.out.println("There are no rooms available for the suggested alternative checkin date "+dateFormatter.format(checkInDate)+" and checkout date "+dateFormatter.format(checkOutDate));
+                        System.out.println("Exiting the process...");
+                        return;
+                    }
+                    System.out.println("Here are the rooms available for checkin date "+dateFormatter.format(checkInDate)+" and checkout date "+dateFormatter.format(checkOutDate));
+                }
                 for (IRoom roomItem : rooms) {
                     System.out.println(roomItem);
                 }
