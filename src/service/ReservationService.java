@@ -10,8 +10,9 @@ import java.util.*;
 
 public class ReservationService {
     private static ReservationService instance = null;
-    static Set<IRoom> rooms = new HashSet<>();
-    static Set<Reservation> reservations = new HashSet<>();
+    private static Set<IRoom> rooms = new HashSet<>();
+    private static Set<Reservation> reservations = new HashSet<>();
+    private ReservationService() {};
     public static ReservationService getInstance() {
         return instance;
     }

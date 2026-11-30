@@ -5,11 +5,11 @@ import java.util.Date;
 import java.util.Locale;
 
 public class Reservation {
-    private Customer customer;
-    private IRoom room;
-    private Date checkInDate;
-    private Date checkOutDate;
-    SimpleDateFormat sdf = new SimpleDateFormat("E MMM dd yyyy", Locale.ENGLISH);
+    private final Customer customer;
+    private final IRoom room;
+    private final Date checkInDate;
+    private final Date checkOutDate;
+    private final SimpleDateFormat sdf = new SimpleDateFormat("E MMM dd yyyy", Locale.ENGLISH);
 
     public Reservation(Customer customer, IRoom room, Date checkInDate, Date checkOutDate) {
         this.customer = customer;
@@ -20,26 +20,14 @@ public class Reservation {
     public final Customer getCustomer() {
         return customer;
     }
-    public final void setCustomer(Customer customer) {
-        this.customer = customer;
-    }
     public final IRoom getRoom() {
         return room;
-    }
-    public final void setRoom(IRoom room) {
-        this.room = room;
     }
     public final Date getCheckInDate() {
         return checkInDate;
     }
-    public final void setCheckInDate(Date checkInDate) {
-        this.checkInDate = checkInDate;
-    }
     public final Date getCheckOutDate() {
         return checkOutDate;
-    }
-    public final void setCheckOutDate(Date checkOutDate) {
-        this.checkOutDate = checkOutDate;
     }
     @Override
     public String toString() {
